@@ -18,3 +18,10 @@ Start-Service WazuhSvc
 $v="4.X.X"
 iwr "https://packages.wazuh.com/4.x/windows/wazuh-agent-$v-1.msi" -OutFile wazuh-agent.msi
 Start-Process msiexec.exe -Wait -ArgumentList '/i C:\Tools\wazuh-agent.msi /q WAZUH_MANAGER="10.10.20.21" WAZUH_AGENT_NAME="DESKTOP-JS01"'
+
+
+cd C:\Tools
+$ProgressPreference='SilentlyContinue'
+iwr "https://packages.wazuh.com/4.x/windows/wazuh-agent-4.14.9-1.msi" -OutFile wazuh-agent.msi
+Start-Process msiexec.exe -Wait -ArgumentList '/i C:\Tools\wazuh-agent.msi /q WAZUH_MANAGER="10.10.20.21" WAZUH_AGENT_NAME="DESKTOP-JS01"'
+Start-Service WazuhSvc
